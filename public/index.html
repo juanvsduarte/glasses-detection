@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detector de EPI - Roda Viva</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>Detector de EPI</h1>
+        <p>Roda Viva : Como a IA está mudando a industria</p>
+    </header>
+
+    <main class="main-container">
+        <!-- Coluna da Esquerda: Câmera -->
+        <section class="camera-column">
+            <div class="video-wrapper">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas"></canvas>
+            </div>
+            <div id="status" class="status-box">Inicializando Sistema...</div>
+        </section>
+
+        <!-- Coluna da Direita: Informações -->
+        <section class="info-column">
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h3>MediaPipe Face Mesh</h3>
+                    <p><strong>O que faz:</strong> Rastreamento facial de alta precisão.</p>
+                    <p><strong>Como usamos:</strong> Mapeia 468 pontos 3D no rosto em tempo real para localizar os olhos e extrair a geometria facial, permitindo focar exatamente na área de interesse.</p>
+                </div>
+                <div class="tech-card">
+                    <h3>TensorFlow.js + MobileNet</h3>
+                    <p><strong>O que faz:</strong> Machine Learning no navegador.</p>
+                    <p><strong>Como usamos:</strong> Uma Rede Neural Convolucional (CNN) pré-treinada analisa a imagem recortada dos olhos e classifica, com base em padrões visuais aprendidos, se existe um EPI (óculos) presente.</p>
+                </div>
+                <div class="tech-card">
+                    <h3>Canvas API & WebGL</h3>
+                    <p><strong>O que faz:</strong> Processamento gráfico acelerado.</p>
+                    <p><strong>Como usamos:</strong> Realizam o pré-processamento da imagem (recorte dinâmico, redimensionamento) e aceleram os cálculos matemáticos da Inteligência Artificial usando a GPU do dispositivo.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
+    <script src="script.js"></script>
+
+    <script>
+        // Auto-refresh para desenvolvimento
+        let lastModified = null;
+        setInterval(() => {
+            fetch('script.js', { method: 'HEAD' })
+                .then(r => {
+                    const lm = r.headers.get('last-modified');
+                    if (lastModified && lm && lastModified !== lm) {
+                        console.log("Alteração detectada, recarregando...");
+                        location.reload();
+                    }
+                    lastModified = lm;
+                })
+                .catch(e => console.error("Erro no auto-refresh:", e));
+        }, 1000);
+    </script>
+</body>
+</html>

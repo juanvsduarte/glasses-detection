@@ -1,0 +1,266 @@
+:root {
+    /* Material Design Dark Palette */
+    --md-bg: #121212;
+    --md-surface: #1E1E1E;
+    --md-primary: #90CAF9;       /* Blue 200 */
+    --md-primary-variant: #64B5F6;
+    --md-secondary: #03DAC6;     /* Teal 200 */
+    --md-error: #CF6679;
+    
+    /* Text Colors */
+    --text-high: rgba(255, 255, 255, 0.87);
+    --text-medium: rgba(255, 255, 255, 0.60);
+    --text-disabled: rgba(255, 255, 255, 0.38);
+
+    /* Elevations (Shadows) */
+    --elevation-1: 0 2px 1px -1px rgba(0,0,0,0.2), 0 1px 1px 0 rgba(0,0,0,0.14), 0 1px 3px 0 rgba(0,0,0,0.12);
+    --elevation-2: 0 3px 1px -2px rgba(0,0,0,0.2), 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12);
+    --elevation-4: 0 2px 4px -1px rgba(0,0,0,0.2), 0 4px 5px 0 rgba(0,0,0,0.14), 0 1px 10px 0 rgba(0,0,0,0.12);
+    --elevation-8: 0 5px 5px -3px rgba(0,0,0,0.2), 0 8px 10px 1px rgba(0,0,0,0.14), 0 3px 14px 2px rgba(0,0,0,0.12);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--md-bg);
+    color: var(--text-high);
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.5;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* AppBar (Header) */
+header {
+    background-color: var(--md-surface);
+    color: var(--text-high);
+    padding: 16px 24px;
+    box-shadow: var(--elevation-4);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+header h1 {
+    font-size: 1.25rem; /* H6 size usually */
+    font-weight: 500;
+    letter-spacing: 0.15px;
+    color: var(--md-primary);
+    text-transform: none; /* Material doesn't force uppercase on titles */
+    text-shadow: none;
+    margin-bottom: 4px;
+}
+
+header p {
+    font-size: 0.875rem;
+    color: var(--text-medium);
+    letter-spacing: 0.25px;
+}
+
+/* Layout Principal */
+.main-container {
+    display: grid;
+    grid-template-columns: 1fr 400px; /* Fixed width sidebar for info */
+    gap: 24px;
+    padding: 24px;
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Control scroll inside columns if needed */
+}
+
+/* Coluna da Câmera */
+.camera-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    position: relative;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 4/3;
+    border-radius: 8px; /* Material shapes */
+    overflow: hidden;
+    background-color: #000;
+    box-shadow: var(--elevation-8);
+}
+
+video, canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+/* Caixa de Status (Chip/Snackbar style) */
+.status-box {
+    margin-top: 24px;
+    padding: 12px 24px;
+    background-color: var(--md-surface);
+    color: var(--md-primary);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border-radius: 24px; /* Chip style */
+    box-shadow: var(--elevation-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.08);
+    text-transform: uppercase;
+}
+
+/* Coluna de Informações */
+.info-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto; /* Scroll apenas nesta coluna se necessário */
+    padding-right: 8px; /* Espaço para scrollbar */
+}
+
+/* Scrollbar estilizada */
+.info-column::-webkit-scrollbar {
+    width: 8px;
+}
+.info-column::-webkit-scrollbar-track {
+    background: transparent;
+}
+.info-column::-webkit-scrollbar-thumb {
+    background-color: rgba(255,255,255,0.2);
+    border-radius: 4px;
+}
+
+.info-column h2 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--text-high);
+    margin-bottom: 8px;
+    border: none;
+    padding: 0;
+}
+
+.tech-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Cards (Material Surface) */
+.tech-card {
+    background-color: var(--md-surface);
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: var(--elevation-1);
+    border: 1px solid rgba(255,255,255,0.05); /* Separador sutil */
+    transition: box-shadow 0.2s ease-in-out, background-color 0.2s;
+}
+
+.tech-card:hover {
+    background-color: rgba(255, 255, 255, 0.04); /* Overlay hover */
+    box-shadow: var(--elevation-2);
+    transform: none; /* Material usa elevação, não movimento lateral exagerado */
+}
+
+.tech-card h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--md-secondary); /* Accent color for titles */
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.tech-card p {
+    font-size: 0.875rem;
+    color: var(--text-medium);
+    line-height: 1.5;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+    .main-container {
+        grid-template-columns: 1fr 350px; /* Reduzir sidebar em tablets */
+        gap: 20px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 900px) {
+    body {
+        height: auto;
+        overflow-y: auto; /* Permitir scroll vertical */
+    }
+
+    .main-container {
+        grid-template-columns: 1fr; /* 1 Coluna */
+        grid-template-rows: auto auto; /* Câmera em cima, info embaixo */
+        padding: 16px;
+        gap: 24px;
+        display: grid; /* Manter grid */
+    }
+
+    .camera-column {
+        height: auto;
+        margin-bottom: 0;
+    }
+    
+    .video-wrapper {
+        margin: 0 auto;
+        max-width: 100%; /* Ocupar largura total disponível */
+    }
+    
+    .info-column {
+        overflow: visible;
+        height: auto;
+        padding-right: 0;
+    }
+
+    header {
+        align-items: center;
+        text-align: center;
+        padding: 12px 16px;
+    }
+
+    header h1 {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-container {
+        padding: 12px;
+        gap: 16px;
+    }
+
+    .status-box {
+        font-size: 0.9rem;
+        padding: 10px 16px;
+    }
+
+    .tech-card {
+        padding: 12px;
+    }
+
+    .tech-card h3 {
+        font-size: 0.95rem;
+    }
+}
